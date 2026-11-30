@@ -32,7 +32,7 @@ import { THEME } from "./theme";
 
 import { getTimeOfDay } from "./sky";
 import MapView from "./MapView";
-import { LOCATIONS, MAP_SIZE, locationById } from "./locations";
+import { LOCATIONS, MAP_SIZE, locationById, sceneFor } from "./locations";
 import {
   MAP_IMAGES,
   TRAIN_SPRITES,
@@ -604,9 +604,9 @@ export default function TamagotchiApp() {
               {/* out and about: the place's own scene art, or a close-up
                   of that spot on the map until it has some */}
               <svg viewBox="0 0 280 280" style={{ width: "100%", display: "block" }}>
-                {place.scene ? (
+                {sceneFor(place) ? (
                   <image
-                    href={place.scene.images[timeOfDay]}
+                    href={sceneFor(place).images[timeOfDay]}
                     x="0"
                     y="0"
                     width="280"
@@ -617,7 +617,7 @@ export default function TamagotchiApp() {
                   <Postcard place={place} timeOfDay={timeOfDay} />
                 )}
                 {(() => {
-                  const spot = place.scene?.cat ?? HOME_SPOT;
+                  const spot = sceneFor(place)?.cat ?? HOME_SPOT;
                   const s = stage.size * spot.scale;
                   return (
                     <>

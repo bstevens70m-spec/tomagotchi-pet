@@ -14,6 +14,11 @@ import sevenMorning from "./assets/places/seven-eleven-morning.webp";
 import sevenDay from "./assets/places/seven-eleven-day.webp";
 import sevenEvening from "./assets/places/seven-eleven-evening.webp";
 import sevenNight from "./assets/places/seven-eleven-night.webp";
+import pizzaWinterMorning from "./assets/places/pizza-lobo-winter-morning.webp";
+import pizzaWinterDay from "./assets/places/pizza-lobo-winter-day.webp";
+import pizzaWinterEvening from "./assets/places/pizza-lobo-winter-evening.webp";
+import pizzaWinterNight from "./assets/places/pizza-lobo-winter-night.webp";
+import { THEME } from "./theme";
 
 // Places the cat can visit on the neighborhood map. Positions are in the
 // map image's own pixels (1890 x 832). Arriving somewhere applies its
@@ -23,7 +28,8 @@ import sevenNight from "./assets/places/seven-eleven-night.webp";
 // in the window while the cat visits. `cat` says where the cat stands in
 // it (window units, 280 x 280: center x and the y of its feet) and how big
 // it is relative to its size at home. Places without a scene show a
-// close-up of the map instead.
+// close-up of the map instead. A scene can carry a `winter` version (its
+// own images and cat spot) used when the theme is winter.
 export const MAP_SIZE = { w: 1890, h: 832 };
 
 export const LOCATIONS = [
@@ -47,6 +53,15 @@ export const LOCATIONS = [
     scene: {
       images: { morning: pizzaMorning, day: pizzaDay, evening: pizzaEvening, night: pizzaNight },
       cat: { x: 140, y: 252, scale: 0.6 }, // in the street, close to the viewer
+      winter: {
+        images: {
+          morning: pizzaWinterMorning,
+          day: pizzaWinterDay,
+          evening: pizzaWinterEvening,
+          night: pizzaWinterNight,
+        },
+        cat: { x: 150, y: 262, scale: 0.5 }, // on the yellow lines in the street
+      },
     },
   },
   {
@@ -91,3 +106,8 @@ export const LOCATIONS = [
 ];
 
 export const locationById = (id) => LOCATIONS.find((l) => l.id === id) ?? LOCATIONS[0];
+
+// The scene to show for a place under the current theme (falls back to
+// the autumn art until a place has winter art).
+export const sceneFor = (place) =>
+  place.scene && THEME === "winter" && place.scene.winter ? place.scene.winter : place.scene;
