@@ -18,6 +18,10 @@ import pizzaWinterMorning from "./assets/places/pizza-lobo-winter-morning.webp";
 import pizzaWinterDay from "./assets/places/pizza-lobo-winter-day.webp";
 import pizzaWinterEvening from "./assets/places/pizza-lobo-winter-evening.webp";
 import pizzaWinterNight from "./assets/places/pizza-lobo-winter-night.webp";
+import haasWinterMorning from "./assets/places/haas-park-winter-morning.webp";
+import haasWinterDay from "./assets/places/haas-park-winter-day.webp";
+import haasWinterEvening from "./assets/places/haas-park-winter-evening.webp";
+import haasWinterNight from "./assets/places/haas-park-winter-night.webp";
 import { THEME } from "./theme";
 
 // Places the cat can visit on the neighborhood map. Positions are in the
@@ -101,6 +105,15 @@ export const LOCATIONS = [
     scene: {
       images: { morning: haasMorning, day: haasDay, evening: haasEvening, night: haasNight },
       cat: { x: 102, y: 245, scale: 0.4 }, // out on the field, goals behind him
+      winter: {
+        images: {
+          morning: haasWinterMorning,
+          day: haasWinterDay,
+          evening: haasWinterEvening,
+          night: haasWinterNight,
+        },
+        cat: { x: 102, y: 245, scale: 0.4 }, // same field layout as autumn
+      },
     },
   },
 ];
