@@ -1,5 +1,6 @@
 import React from "react";
-import windowMask from "./assets/window-mask.png";
+// The glass of the winter room's window (five panes, traced from the art).
+import windowMask from "./assets/window-mask-winter.png";
 import "./snow.css";
 
 // Pixel-art snow flurries, drawn in code: lots of tiny flakes in three

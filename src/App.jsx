@@ -22,6 +22,10 @@ import roomMorning from "./assets/room-morning.png";
 import roomDay from "./assets/room-day.png";
 import roomEvening from "./assets/room-evening.png";
 import roomNight from "./assets/room-night.png";
+import roomWinterMorning from "./assets/room-winter-morning.webp";
+import roomWinterDay from "./assets/room-winter-day.webp";
+import roomWinterEvening from "./assets/room-winter-evening.webp";
+import roomWinterNight from "./assets/room-winter-night.webp";
 import AutumnLeaves, { isAutumn } from "./AutumnLeaves";
 import Snow from "./Snow";
 
@@ -114,13 +118,18 @@ const CAT_SPRITES = {
   asleep: catAsleep,
 };
 
-// The room follows Chicago's real sunrise and sunset (see sky.js).
-const ROOM_BACKGROUNDS = {
-  morning: roomMorning,
-  day: roomDay,
-  evening: roomEvening,
-  night: roomNight,
+// The room follows Chicago's real sunrise and sunset (see sky.js), dressed
+// for the current theme.
+const ROOMS = {
+  autumn: { morning: roomMorning, day: roomDay, evening: roomEvening, night: roomNight },
+  winter: {
+    morning: roomWinterMorning,
+    day: roomWinterDay,
+    evening: roomWinterEvening,
+    night: roomWinterNight,
+  },
 };
+const ROOM_BACKGROUNDS = ROOMS[THEME];
 
 // All five sprites share the same 400x323 frame, so swapping moods
 // never shifts the cat's position.
