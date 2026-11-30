@@ -13,17 +13,36 @@ import occluderDay from "./assets/train-occluder-day.png";
 import occluderMorning from "./assets/train-occluder-morning.png";
 import occluderEvening from "./assets/train-occluder-evening.png";
 import occluderNight from "./assets/train-occluder-night.png";
+import mapWinterDay from "./assets/map-winter-day.webp";
+import mapWinterMorning from "./assets/map-winter-morning.webp";
+import mapWinterEvening from "./assets/map-winter-evening.webp";
+import mapWinterNight from "./assets/map-winter-night.webp";
+import occluderWinterDay from "./assets/train-occluder-winter-day.png";
+import occluderWinterMorning from "./assets/train-occluder-winter-morning.png";
+import occluderWinterEvening from "./assets/train-occluder-winter-evening.png";
+import occluderWinterNight from "./assets/train-occluder-winter-night.png";
+import { THEME } from "./theme";
 
-// The map art comes in four lightings that follow the day/night cycle;
-// each has its own train (lit windows at night) and foreground building.
-export const MAP_IMAGES = { morning: mapMorning, day: mapDay, evening: mapEvening, night: mapNight };
-export const TRAIN_SPRITES = { morning: trainMorning, day: trainDay, evening: trainEvening, night: trainNight };
-export const OCCLUDER_SPRITES = {
-  morning: occluderMorning,
-  day: occluderDay,
-  evening: occluderEvening,
-  night: occluderNight,
+// The map art comes in four lightings that follow the day/night cycle, for
+// each theme; each lighting has its own train (lit windows at night) and
+// foreground building. The winter maps were drawn without a train, so the
+// trains cut from the autumn art run on them.
+const MAPS = {
+  autumn: { morning: mapMorning, day: mapDay, evening: mapEvening, night: mapNight },
+  winter: { morning: mapWinterMorning, day: mapWinterDay, evening: mapWinterEvening, night: mapWinterNight },
 };
+const OCCLUDERS = {
+  autumn: { morning: occluderMorning, day: occluderDay, evening: occluderEvening, night: occluderNight },
+  winter: {
+    morning: occluderWinterMorning,
+    day: occluderWinterDay,
+    evening: occluderWinterEvening,
+    night: occluderWinterNight,
+  },
+};
+export const MAP_IMAGES = MAPS[THEME];
+export const TRAIN_SPRITES = { morning: trainMorning, day: trainDay, evening: trainEvening, night: trainNight };
+export const OCCLUDER_SPRITES = OCCLUDERS[THEME];
 
 export const TRAIN_SIZE = { w: 185, h: 116 };
 

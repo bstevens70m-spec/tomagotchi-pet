@@ -28,10 +28,8 @@ import roomWinterEvening from "./assets/room-winter-evening.webp";
 import roomWinterNight from "./assets/room-winter-night.webp";
 import AutumnLeaves, { isAutumn } from "./AutumnLeaves";
 import Snow from "./Snow";
+import { THEME } from "./theme";
 
-// Which seasonal theme the game is dressed in. "winter" shows falling
-// snow all the time; "autumn" shows leaves from September to November.
-const THEME = "winter";
 import { getTimeOfDay } from "./sky";
 import MapView from "./MapView";
 import { LOCATIONS, MAP_SIZE, locationById } from "./locations";
