@@ -23,6 +23,11 @@ import roomDay from "./assets/room-day.png";
 import roomEvening from "./assets/room-evening.png";
 import roomNight from "./assets/room-night.png";
 import AutumnLeaves, { isAutumn } from "./AutumnLeaves";
+import Snow from "./Snow";
+
+// Which seasonal theme the game is dressed in. "winter" shows falling
+// snow all the time; "autumn" shows leaves from September to November.
+const THEME = "winter";
 import { getTimeOfDay } from "./sky";
 import MapView from "./MapView";
 import { LOCATIONS, MAP_SIZE, locationById } from "./locations";
@@ -615,7 +620,11 @@ export default function TamagotchiApp() {
                   );
                 })()}
                 {/* outdoors the leaves blow past in front of the cat */}
-                {autumn && <AutumnLeaves timeOfDay={timeOfDay} outdoors />}
+                {THEME === "winter" ? (
+                  <Snow timeOfDay={timeOfDay} outdoors />
+                ) : (
+                  autumn && <AutumnLeaves timeOfDay={timeOfDay} outdoors />
+                )}
               </svg>
               <div className="place-label">{place.name}</div>
             </>
@@ -630,7 +639,11 @@ export default function TamagotchiApp() {
                 height="280"
                 style={{ imageRendering: "pixelated" }}
               />
-              {autumn && <AutumnLeaves timeOfDay={timeOfDay} />}
+              {THEME === "winter" ? (
+                <Snow timeOfDay={timeOfDay} />
+              ) : (
+                autumn && <AutumnLeaves timeOfDay={timeOfDay} />
+              )}
               {mess && (
                 <ellipse cx="205" cy="228" rx="16" ry="6" fill={COLORS.charcoal} opacity="0.5" />
               )}

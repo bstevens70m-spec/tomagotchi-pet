@@ -1,0 +1,42 @@
+/* Falling snow. Units are the room's 280x280 viewBox. */
+
+.snow-fall {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snow-sway {
+  animation-name: snow-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Down through the window (indoors) or the whole frame (outdoors). */
+@keyframes snow-fall {
+  from {
+    transform: translate(calc(var(--x0) * 1px), var(--y0, 38px));
+  }
+  to {
+    transform: translate(calc((var(--x0) + var(--drift)) * 1px), var(--y1, 156px));
+  }
+}
+
+/* Gentle side-to-side drift. */
+@keyframes snow-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1px));
+  }
+  to {
+    transform: translateX(calc(var(--sway) * 1px));
+  }
+}
+
+/* For players who turn off motion: freeze the snow mid-air. */
+@media (prefers-reduced-motion: reduce) {
+  .snow-fall,
+  .snow-sway {
+    animation-play-state: paused;
+  }
+}
