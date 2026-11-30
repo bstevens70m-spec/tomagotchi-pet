@@ -2,20 +2,21 @@ import React from "react";
 import windowMask from "./assets/window-mask.png";
 import "./snow.css";
 
-// Pixel-art snowfall, drawn in code. Three depth layers: far specks fall
-// slowly and dimly, near flakes are bigger, brighter and quicker.
+// Pixel-art snow flurries, drawn in code: lots of tiny flakes in three
+// depth layers, swirling as they fall. Far specks are faint and slower;
+// near ones are a touch bigger, brighter and quicker.
 
 // Shapes on a pixel grid (X = snow pixel).
 const SHAPES = {
   speck: ["X"],
+  dot: ["XX", "XX"],
   plus: [".X.", "XXX", ".X."],
-  flake: ["..X..", "X.X.X", ".XXX.", "X.X.X", "..X.."],
 };
 
 const LAYERS = [
-  { shape: "speck", px: 1.6, opacity: 0.75, dur: [11, 15], sway: [2, 4], drift: [-6, 10] },
-  { shape: "plus", px: 1.25, opacity: 0.9, dur: [8, 11], sway: [3, 6], drift: [-4, 14] },
-  { shape: "flake", px: 1.2, opacity: 1, dur: [6, 8], sway: [4, 8], drift: [0, 18] },
+  { shape: "speck", px: 1.1, opacity: 0.7, dur: [6, 8], sway: [3, 6], drift: [-8, 22] },
+  { shape: "dot", px: 0.8, opacity: 0.85, dur: [4.5, 6.5], sway: [4, 8], drift: [-6, 28] },
+  { shape: "plus", px: 0.75, opacity: 1, dur: [3.5, 5], sway: [5, 10], drift: [0, 34] },
 ];
 
 // Small seeded random so the flakes are the same on every load.
@@ -41,7 +42,7 @@ function makeFlakes(counts, xRange, seed) {
         dur,
         delay: -r() * dur, // already mid-fall when the page opens
         sway: lerp(layer.sway, r()),
-        swayDur: 1.8 + r() * 1.6,
+        swayDur: 0.9 + r() * 1.1, // quick little swirls
       });
     }
   });
@@ -50,8 +51,8 @@ function makeFlakes(counts, xRange, seed) {
 
 // The room window's glass spans roughly x 70-210 of the 280-unit room;
 // outdoors the snow covers the whole frame and a bit past its sides.
-const WINDOW_FLAKES = makeFlakes([20, 16, 8], [66, 206], 7);
-const OUTDOOR_FLAKES = makeFlakes([34, 26, 12], [-20, 290], 11);
+const WINDOW_FLAKES = makeFlakes([34, 26, 14], [56, 206], 7);
+const OUTDOOR_FLAKES = makeFlakes([70, 52, 26], [-30, 290], 11);
 
 // Snow outside picks up the scene's light (bluish and dim at night).
 const TINTS = {
@@ -90,7 +91,7 @@ function Shape({ name, px }) {
     );
   return (
     <>
-      {pixels(0.6, 0.6, "#8FA3C2")}
+      {pixels(0.7, 0.7, "#8FA3C2")}
       {pixels(0, 0, "#FFFFFF")}
     </>
   );
