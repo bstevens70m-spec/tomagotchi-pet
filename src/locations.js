@@ -26,6 +26,10 @@ import nativeWinterMorning from "./assets/places/the-native-winter-morning.webp"
 import nativeWinterDay from "./assets/places/the-native-winter-day.webp";
 import nativeWinterEvening from "./assets/places/the-native-winter-evening.webp";
 import nativeWinterNight from "./assets/places/the-native-winter-night.webp";
+import sevenWinterMorning from "./assets/places/seven-eleven-winter-morning.webp";
+import sevenWinterDay from "./assets/places/seven-eleven-winter-day.webp";
+import sevenWinterEvening from "./assets/places/seven-eleven-winter-evening.webp";
+import sevenWinterNight from "./assets/places/seven-eleven-winter-night.webp";
 import { THEME } from "./theme";
 
 // Places the cat can visit on the neighborhood map. Positions are in the
@@ -105,6 +109,15 @@ export const LOCATIONS = [
     scene: {
       images: { morning: sevenMorning, day: sevenDay, evening: sevenEvening, night: sevenNight },
       cat: { x: 168, y: 229, scale: 0.24 }, // on the sidewalk just right of the doors
+      winter: {
+        images: {
+          morning: sevenWinterMorning,
+          day: sevenWinterDay,
+          evening: sevenWinterEvening,
+          night: sevenWinterNight,
+        },
+        cat: { x: 168, y: 229, scale: 0.24 }, // same corner-store layout as autumn
+      },
     },
   },
   {
