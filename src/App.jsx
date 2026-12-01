@@ -33,8 +33,8 @@ import santaHat from "./assets/santa-hat.png";
 
 // Oxford's winter Santa hat, in cat-sprite pixels (the sprite is 400 wide):
 // where its top-left sits relative to the sprite's top-left, and its size.
-// It sits between his ears, brim resting on the top of his head.
-const HAT = { x: 194, y: -62, w: 132, h: 94 };
+// It sits between his ears, brim sunk a little into the top of his head.
+const HAT = { x: 194, y: -48, w: 132, h: 94 };
 
 import { getTimeOfDay } from "./sky";
 import MapView from "./MapView";
