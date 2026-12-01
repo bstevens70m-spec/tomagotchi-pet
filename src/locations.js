@@ -22,6 +22,10 @@ import haasWinterMorning from "./assets/places/haas-park-winter-morning.webp";
 import haasWinterDay from "./assets/places/haas-park-winter-day.webp";
 import haasWinterEvening from "./assets/places/haas-park-winter-evening.webp";
 import haasWinterNight from "./assets/places/haas-park-winter-night.webp";
+import nativeWinterMorning from "./assets/places/the-native-winter-morning.webp";
+import nativeWinterDay from "./assets/places/the-native-winter-day.webp";
+import nativeWinterEvening from "./assets/places/the-native-winter-evening.webp";
+import nativeWinterNight from "./assets/places/the-native-winter-night.webp";
 import { THEME } from "./theme";
 
 // Places the cat can visit on the neighborhood map. Positions are in the
@@ -79,6 +83,15 @@ export const LOCATIONS = [
     scene: {
       images: { morning: nativeMorning, day: nativeDay, evening: nativeEvening, night: nativeNight },
       cat: { x: 112, y: 229, scale: 0.24 }, // on the sidewalk in front of the bar, about 2/3 door height
+      winter: {
+        images: {
+          morning: nativeWinterMorning,
+          day: nativeWinterDay,
+          evening: nativeWinterEvening,
+          night: nativeWinterNight,
+        },
+        cat: { x: 112, y: 229, scale: 0.24 }, // same storefront layout as autumn
+      },
     },
   },
   {
