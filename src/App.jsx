@@ -29,6 +29,11 @@ import roomWinterNight from "./assets/room-winter-night.webp";
 import AutumnLeaves, { isAutumn } from "./AutumnLeaves";
 import Snow from "./Snow";
 import { THEME } from "./theme";
+import santaHat from "./assets/santa-hat.png";
+
+// Oxford's winter Santa hat, in cat-sprite pixels (the sprite is 400 wide):
+// where its top-left sits relative to the sprite's top-left, and its size.
+const HAT = { x: 135, y: -105, w: 221, h: 157 };
 
 import { getTimeOfDay } from "./sky";
 import MapView from "./MapView";
@@ -199,6 +204,16 @@ function Creature({ mood, stage, bump, spot = HOME_SPOT }) {
         height={h}
         style={{ imageRendering: "pixelated" }}
       />
+      {THEME === "winter" && (
+        <image
+          href={santaHat}
+          x={spot.x - w / 2 + HAT.x * (w / 400)}
+          y={spot.y - h + HAT.y * (w / 400)}
+          width={HAT.w * (w / 400)}
+          height={HAT.h * (w / 400)}
+          style={{ imageRendering: "pixelated" }}
+        />
+      )}
       {mood === "asleep" && (
         <text
           x={spot.x + w / 2}
